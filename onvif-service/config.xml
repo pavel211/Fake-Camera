@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <log_enable>1</log_enable>
+    <log_level>1</log_level>
+
+    <device>
+        <server_ip></server_ip>
+        <http_enable>1</http_enable>
+        <http_port>__ONVIF_PORT__</http_port>
+        <https_enable>0</https_enable>
+        <need_auth>0</need_auth>
+        <information>
+            <Manufacturer>PavKo</Manufacturer>
+            <Model>__CAMERA_MODEL__</Model>
+            <FirmwareVersion>2.6</FirmwareVersion>
+            <SerialNumber>1454346745</SerialNumber>
+            <HardwareId>1.4</HardwareId>
+        </information>
+        <profile>
+            <video_source>
+                <width>__WIDTH__</width>
+                <height>__HEIGHT__</height>
+            </video_source>
+            <video_encoder>
+                <width>__WIDTH__</width>
+                <height>__HEIGHT__</height>
+                <session_timeout>0</session_timeout>
+                <framerate>0</framerate>
+                <encoding_interval>0</encoding_interval>
+                <encoding>H264</encoding>
+                <h264>
+                    <gov_length>6</gov_length>
+                    <h264_profile>Main</h264_profile>
+                </h264>
+            </video_encoder>
+            <audio_source></audio_source>
+            <audio_encoder>
+                <session_timeout>10</session_timeout>
+                <sample_rate>8</sample_rate>
+                <bitrate>64</bitrate>
+                <encoding>G711</encoding>
+            </audio_encoder>
+            <stream_uri>rtsp://__HOST_IP__:__RTSP_PORT__/__STREAM_PATH__</stream_uri>
+        </profile>
+
+        <profile>
+            <video_source>
+                <width>__WIDTH__</width>
+                <height>__HEIGHT__</height>
+            </video_source>
+            <video_encoder>
+                <width>__WIDTH__</width>
+                <height>__HEIGHT__</height>
+                <session_timeout>1</session_timeout>
+                <framerate>6</framerate>
+                <encoding_interval>120</encoding_interval>
+                <encoding>H264</encoding>
+                <h264>
+                    <gov_length>6</gov_length>
+                    <h264_profile>Main</h264_profile>
+                </h264>
+            </video_encoder>
+            <audio_source></audio_source>
+            <audio_encoder>
+                <session_timeout>10</session_timeout>
+                <sample_rate>8</sample_rate>
+                <bitrate>64</bitrate>
+                <encoding>G711</encoding>
+            </audio_encoder>
+            <stream_uri>rtsp://__HOST_IP__:__RTSP_PORT__/__STREAM_PATH__</stream_uri>
+        </profile>
+
+        <scope>onvif://www.onvif.org/location/country/china</scope>
+        <scope>onvif://www.onvif.org/name/IP-Camera</scope>
+        <scope>onvif://www.onvif.org/hardware/HI3518C</scope>
+        <event>
+            <renew_interval>60</renew_interval>
+            <simulate_enable>1</simulate_enable>
+        </event>
+    </device>
+
+</config>

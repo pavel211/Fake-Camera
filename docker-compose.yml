@@ -1,0 +1,60 @@
+services:
+  streamer:
+    build: ./streamer
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
+    container_name: fake-camera-stream
+    restart: unless-stopped
+    ports:
+      - "8554:8554"
+    mem_limit: 256m
+    cpus: 0.5
+    environment:
+      - GOGC=50
+      - IMAGE_URL=${IMAGE_URL:-https://picsum.photos}
+      - UPDATE_INTERVAL=${UPDATE_INTERVAL:-60}
+      - OFFLINE_TIMEOUT=${OFFLINE_TIMEOUT:-0}
+      - OFFLINE_TEXT=${OFFLINE_TEXT:-CAMERA OFFLINE}
+      - FPS=5
+      - WIDTH=720
+      - HEIGHT=576
+      - STREAM_PATH=cam1
+      - RTSP_PORT=${RTSP_PORT:-8554}
+
+      - MQTT_HOST=${MQTT_HOST}
+      - MQTT_PORT=1883
+      - MQTT_USER=${MQTT_USER:-}
+      - MQTT_PASS=${MQTT_PASS:-}
+      - MQTT_TOPIC=${MQTT_TOPIC:-camera/virtual/enable}
+      - MQTT_ALLOW_VALUES=1,true,ON,on,yes
+
+      - INITIAL_STATE=false
+
+      - STUB_TEXT=CAMERA DISABLED
+
+  onvif:
+    build: ./onvif-service
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
+    container_name: fake-camera-onvif
+    restart: unless-stopped
+    network_mode: host
+    mem_limit: 32m
+    cpus: 0.1
+    stdin_open: true
+    tty: true
+    environment:
+      - HOST_IP=${HOST_IP}
+      - ONVIF_PORT=${ONVIF_PORT:-8080}
+      - RTSP_PORT=${RTSP_PORT:-8554}
+      - STREAM_PATH=cam1
+      - WIDTH=720
+      - HEIGHT=576
+      - CAMERA_MODEL=ONVIF
+
